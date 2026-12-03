@@ -13,6 +13,13 @@ An e-commerce store for e.g Maira Bijouterie, a Moroccan jewellery brand selling
 - **Customer accounts** — email-based registration, order history, profile management
 - **Reviews** — star ratings and text reviews per product .
 - **Admin panel** — custom sidebar layout with quick actions and full model management
+- **Staff dashboard & Quick Product Entry** — mobile-first manager screen (`/dashboard/quick-product/`) for adding bijouteries in seconds, 1-tap stock adjustments, and fast order status updates
+
+---
+
+## Roadmap (To Do Soon)
+
+- [ ] **WhatsApp Quick Chat**: Add a floating WhatsApp Quick Chat widget across the mobile shell plus a 1-tap **"Ask on WhatsApp"** inquiry button on product pages (using `WHATSAPP_NUMBER` from `.env` / `config/settings/base.py`).
 - **Staff dashboard** — order overview, best sellers, low-stock alerts, revenue stats
 
 ---

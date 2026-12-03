@@ -33,8 +33,10 @@ class Order(TimeStampedModel):
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         related_name="orders",
+        null=True,
+        blank=True,
     )
     order_number = models.CharField(max_length=20, unique=True, editable=False)
 

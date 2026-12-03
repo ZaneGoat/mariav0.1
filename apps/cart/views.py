@@ -1,5 +1,6 @@
 """Cart views: add, view, update quantity, remove, apply/remove coupon."""
 from django.contrib import messages
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
@@ -50,12 +51,33 @@ def add(request):
     )
 
     ok, error = services.validate_item(product, variant)
+    is_ajax = (
+        request.headers.get("x-requested-with") == "XMLHttpRequest"
+        or request.GET.get("ajax") == "1"
+    )
     if not ok:
+        if is_ajax:
+            return JsonResponse(
+                {
+                    "ok": False,
+                    "error": error,
+                    "redirect_url": product.get_absolute_url(),
+                },
+                status=400,
+            )
         messages.error(request, error)
         return redirect(product.get_absolute_url())
 
     cart = services.get_or_create_cart(request)
     services.add_item(cart, product, variant, quantity)
+    if is_ajax:
+        return JsonResponse(
+            {
+                "ok": True,
+                "cart_count": services.cart_count(cart),
+                "message": f"{product.name} added to your cart.",
+            }
+        )
     messages.success(request, f"{product.name} added to your cart.")
     return redirect("cart:index")
 

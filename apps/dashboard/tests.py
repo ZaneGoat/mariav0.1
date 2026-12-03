@@ -207,3 +207,63 @@ class CartIntegrationTests(DashboardTestMixin, TestCase):
         response = self.client.get(reverse("dashboard:home"))
         self.assertEqual(response.context["wishlist_count"], 1)
         self.assertEqual(response.context["cart_item_count"], 2)
+
+
+
+class ManagerQuickToolsTests(DashboardTestMixin, TestCase):
+    def setUp(self):
+        super().setUp()
+        self.staff = User.objects.create_user(
+            email="manager@example.com", password="StaffPass123!", is_staff=True
+        )
+
+    def test_quick_product_forbids_non_staff(self):
+        response = self.client.get(reverse("dashboard:quick_product"))
+        self.assertEqual(response.status_code, 403)
+
+    def test_quick_product_creates_product_and_new_category(self):
+        self.client.force_login(self.staff)
+        response = self.client.post(
+            reverse("dashboard:quick_product"),
+            {
+                "name": "Pearl Choker",
+                "new_category_name": "Chokers",
+                "price": "180.00",
+                "quantity": "12",
+                "gold_plated": "on",
+                "waterproof": "on",
+                "action": "add_another",
+            },
+        )
+        self.assertRedirects(response, reverse("dashboard:quick_product"))
+        created = Product.objects.get(name="Pearl Choker")
+        self.assertEqual(created.category.name, "Chokers")
+        self.assertTrue(created.sku.startswith("MB-"))
+        self.assertTrue(created.is_active)
+
+    def test_quick_stock_update_and_toggle(self):
+        self.client.force_login(self.staff)
+        self.client.post(
+            reverse("dashboard:quick_stock_update", args=[self.product.id]),
+            {"delta": "5"},
+        )
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.quantity, 15)
+
+        self.client.post(
+            reverse("dashboard:quick_stock_update", args=[self.product.id]),
+            {"toggle_active": "1"},
+        )
+        self.product.refresh_from_db()
+        self.assertFalse(self.product.is_active)
+
+    def test_quick_order_status_updates_order(self):
+        self.client.force_login(self.staff)
+        order = self._make_order(self.user, status=OrderStatus.PENDING)
+        response = self.client.post(
+            reverse("dashboard:quick_order_status", args=[order.pk]),
+            {"status": OrderStatus.DELIVERED},
+        )
+        self.assertRedirects(response, reverse("dashboard:admin"))
+        order.refresh_from_db()
+        self.assertEqual(order.status, OrderStatus.DELIVERED)

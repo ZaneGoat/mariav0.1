@@ -289,3 +289,17 @@ class CartViewTests(CartTestMixin, TestCase):
         from .services import cart_count
 
         return cart_count(cart)
+
+
+
+class QuickAddAjaxTests(CartTestMixin, TestCase):
+    def test_ajax_add_returns_json_with_cart_count(self):
+        response = self.client.post(
+            reverse("cart:add") + "?ajax=1",
+            {"product_id": self.product.id, "quantity": 2},
+            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+        )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["cart_count"], 2)

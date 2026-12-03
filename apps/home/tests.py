@@ -32,15 +32,22 @@ class HomepageTests(HomeTestMixin, TestCase):
     def test_index_renders(self):
         response = self.client.get(reverse("home:index"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Luxury That Lives With You")
-        self.assertContains(response, "Born in Casablanca")
+        self.assertContains(response, "QuickMarket")
+        self.assertContains(response, "Fast Command")
 
     def test_index_shows_sections(self):
         response = self.client.get(reverse("home:index"))
-        self.assertContains(response, "Curated Sets")
-        self.assertContains(response, "Customers Favorites")
-        self.assertContains(response, "Bridal Glow Set")
-        self.assertContains(response, "Waterproof &amp; tarnish-resistant finishes")
+        self.assertContains(response, "QuickMarket Picks")
+        self.assertContains(response, self.category.name)
+        self.assertContains(response, "WhatsApp Quick Chat")
+
+    def test_index_filters_by_category_and_query(self):
+        response = self.client.get(
+            reverse("home:index"),
+            {"category": self.category.slug, "q": "Pendant"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.product.name)
 
     def test_index_links_to_product(self):
         response = self.client.get(reverse("home:index"))

@@ -184,6 +184,15 @@ def subtotal_of(cart):
     return sum((item.line_total for item in items), Decimal("0"))
 
 
+def compute_shipping(subtotal):
+    """Return shipping cost for a given non-zero subtotal."""
+    flat_rate = Decimal(str(settings.SHIPPING_FLAT_RATE))
+    threshold = Decimal(str(settings.FREE_SHIPPING_THRESHOLD))
+    if subtotal > 0 and subtotal < threshold:
+        return flat_rate
+    return Decimal("0")
+
+
 def cart_totals(cart, items=None):
     """Compute subtotal, coupon discount, shipping and total.
 
@@ -203,9 +212,7 @@ def cart_totals(cart, items=None):
 
     flat_rate = Decimal(str(settings.SHIPPING_FLAT_RATE))
     threshold = Decimal(str(settings.FREE_SHIPPING_THRESHOLD))
-    shipping = Decimal("0")
-    if subtotal > 0 and subtotal < threshold:
-        shipping = flat_rate
+    shipping = compute_shipping(subtotal)
 
     total = subtotal - coupon_discount + shipping
     return {

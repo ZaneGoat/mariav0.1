@@ -115,10 +115,35 @@ class OrderModelTests(OrderTestMixin, TestCase):
 
 
 class CheckoutViewTests(OrderTestMixin, TestCase):
-    def test_checkout_requires_login(self):
+    def test_guest_can_place_fast_command_from_cart(self):
         self.client.logout()
-        response = self.client.get(reverse("orders:checkout"))
-        self.assertEqual(response.status_code, 302)
+        self.client.post(
+            reverse("cart:add"),
+            {"product_id": self.product.id, "quantity": 1},
+        )
+        get_resp = self.client.get(reverse("orders:checkout"))
+        self.assertEqual(get_resp.status_code, 200)
+        post_resp = self.client.post(
+            reverse("orders:checkout"), self._checkout_data()
+        )
+        order = Order.objects.get()
+        self.assertRedirects(post_resp, order.get_absolute_url())
+        self.assertIsNone(order.user)
+        # Guest session can view their own confirmation page.
+        confirm_resp = self.client.get(order.get_absolute_url())
+        self.assertEqual(confirm_resp.status_code, 200)
+
+    def test_quick_buy_places_order_and_decrements_stock(self):
+        self.client.logout()
+        response = self.client.post(
+            reverse("orders:quick_buy", args=[self.product.id]),
+            self._checkout_data(quantity=2),
+        )
+        order = Order.objects.get()
+        self.assertRedirects(response, order.get_absolute_url())
+        self.assertEqual(order.items.get().quantity, 2)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.quantity, 8)
 
     def test_checkout_with_empty_cart_redirects(self):
         response = self.client.get(reverse("orders:checkout"))

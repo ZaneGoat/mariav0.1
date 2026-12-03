@@ -13,15 +13,21 @@
     </ol>
 </nav>
 
-<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3 pb-3" class="border-bottom-gold-subtle">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 pb-3 border-bottom-gold-subtle">
     <div>
         <p class="text-overline mb-1">Admin area</p>
-        <h1 class="section-title mb-0" style="font-size: 2rem;">Staff Dashboard</h1>
+        <h1 class="section-title mb-0" style="font-size: 1.75rem;">Staff Dashboard</h1>
     </div>
-    <a href="/admin/" class="btn btn-outline-dark text-uppercase fw-semibold px-4" target="_blank" rel="noopener"
-       style="border-radius: 2rem; font-size: 0.75rem; letter-spacing: 0.08em; border-color: rgba(212,175,55,0.4);">
-        Open Django Admin <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="ms-1" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-    </a>
+    <div class="d-flex gap-2">
+        <a href="{% url 'dashboard:quick_product' %}" class="btn btn-dark text-uppercase fw-semibold px-3"
+           style="border-radius: 2rem; font-size: 0.75rem; letter-spacing: 0.06em;">
+            + Quick Add Product
+        </a>
+        <a href="/admin/" class="btn btn-outline-dark text-uppercase fw-semibold px-3" target="_blank" rel="noopener"
+           style="border-radius: 2rem; font-size: 0.75rem; letter-spacing: 0.06em; border-color: rgba(212,175,55,0.4);">
+            Admin
+        </a>
+    </div>
 </div>
 
 {# KPI Cards #}
@@ -120,10 +126,14 @@
                                 <td class="py-3 text-muted" style="border: none;">{{ order.full_name }}</td>
                                 <td class="py-3 text-muted d-none d-md-table-cell" style="border: none;">{{ order.created_at|date:"d M Y" }}</td>
                                 <td class="py-3" style="border: none;">
-                                    <span class="badge py-1 px-2 fw-medium {% if order.status == 'cancelled' %}bg-danger text-white{% elif order.status == 'delivered' %}bg-success text-white{% elif order.status == 'processing' %}bg-info text-dark{% else %}bg-dark text-white{% endif %}"
-                                          style="font-size: 0.68rem; letter-spacing: 0.04em; border-radius: 1rem;">
-                                        {{ order.get_status_display }}
-                                    </span>
+                                    <form method="post" action="{% url 'dashboard:quick_order_status' order.pk %}">
+                                        {% csrf_token %}
+                                        <select name="status" class="form-select form-select-sm" style="min-width: 110px; font-size: 0.72rem;" onchange="this.form.submit()">
+                                            {% for val, label in order_statuses %}
+                                                <option value="{{ val }}" {% if order.status == val %}selected{% endif %}>{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </form>
                                 </td>
                                 <td class="py-3 pe-4 text-end fw-bold" style="border: none; font-family: var(--maira-serif); font-size: 1.05rem;">
                                     {{ order.total|floatformat:2 }} <span style="font-size: 0.75rem; font-family: var(--maira-sans); font-weight: normal; color: #666;">MAD</span>

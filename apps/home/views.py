@@ -20,43 +20,36 @@ from .models import NewsletterSubscriber
 
 
 def index(request):
-    """Homepage: hero, collections, flash sale, arrivals, best sellers,
-    trending, brand story, benefits, Instagram grid and testimonials."""
+    """QuickMarket mobile-primary feed: search, category chips, packs & quick-buy grid."""
     products = (
         Product.objects.filter(is_active=True)
         .select_related("category", "brand", "material")
-        .prefetch_related("reviews")
-        .annotate(
-            avg_rating=Avg(
-                "reviews__rating",
-                filter=Q(reviews__is_approved=True),
-            )
+        .prefetch_related("variants")
+    )
+
+    selected_category_slug = request.GET.get("category", "").strip()
+    query = request.GET.get("q", "").strip()
+
+    if selected_category_slug:
+        products = products.filter(category__slug=selected_category_slug)
+    if query:
+        products = products.filter(
+            Q(name__icontains=query)
+            | Q(short_description__icontains=query)
+            | Q(category__name__icontains=query)
+            | Q(material__name__icontains=query)
         )
-    )
 
-    collections = []
-    for category in Category.objects.all()[:4]:
-        category_products = list(products.filter(category=category)[:1])
-        image = category_products[0].main_image if category_products else None
-        collections.append({"category": category, "image": image})
-
-    top_rated_products = (
-        products.order_by(
-            F("avg_rating").desc(nulls_last=True),
-            "-best_seller",
-            "-created_at",
-        )[:4]
-    )
-
-    packages = Package.objects.filter(is_active=True).prefetch_related("products")[:4]
+    products = products.order_by("-featured", "-best_seller", "-created_at")[:24]
+    categories = Category.objects.all()
+    packages = Package.objects.filter(is_active=True).prefetch_related("products")[:6]
 
     context = {
-        "collections": collections,
+        "categories": categories,
+        "selected_category_slug": selected_category_slug,
+        "query": query,
+        "products": products,
         "packages": packages,
-        "top_rated_products": top_rated_products,
-        "flash_sale_products": top_rated_products,
-        "best_sellers": products.filter(best_seller=True)[:8],
-        "instagram_images": _instagram_images(products),
         "newsletter_form": NewsletterForm(),
     }
     return render(request, "home/index.html", context)
