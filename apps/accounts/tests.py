@@ -72,6 +72,21 @@ class RegisterViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFormError(response.context["form"], "email", "A user with this email already exists.")
 
+    def test_register_accepts_normal_passwords(self):
+        for idx, pw in enumerate(("123456", "password", "salma123")):
+            self.client.logout()
+            response = self.client.post(
+                reverse("accounts:register"),
+                {
+                    "email": f"normal{idx}@example.com",
+                    "first_name": "Salma",
+                    "password1": pw,
+                    "password2": pw,
+                },
+            )
+            self.assertEqual(response.status_code, 302)
+            self.assertTrue(User.objects.filter(email=f"normal{idx}@example.com").exists())
+
 
 class LoginViewTests(TestCase):
     def setUp(self):
