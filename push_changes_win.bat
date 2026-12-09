@@ -9,17 +9,21 @@ if not defined BRANCH (
     exit /b 1
 )
 
+echo Current branch: %BRANCH%
+echo Staging changes...
 git add -A
 if errorlevel 1 goto failed
 
 git diff --cached --quiet
 if errorlevel 1 (
+    echo Committing changes...
     git commit -m "Update project"
     if errorlevel 1 goto failed
 ) else (
     echo There are no changes to commit.
 )
 
+echo Pushing to origin/%BRANCH%...
 git push -u origin "%BRANCH%"
 if errorlevel 1 goto failed
 
