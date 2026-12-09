@@ -41,6 +41,19 @@ class HomepageTests(HomeTestMixin, TestCase):
         self.assertContains(response, self.category.name)
         self.assertContains(response, "WhatsApp Quick Chat")
 
+    def test_index_shows_discount_carousel(self):
+        response = self.client.get(reverse("home:index"))
+        self.assertContains(response, "This week")
+        self.assertContains(response, "qm-deals-track")
+        self.assertContains(response, "qm-deal-price-old")
+        self.assertContains(response, "-25%")
+
+    def test_discount_carousel_hidden_when_filtering(self):
+        response = self.client.get(
+            reverse("home:index"), {"category": self.category.slug}
+        )
+        self.assertNotContains(response, "qm-deals-track")
+
     def test_index_filters_by_category_and_query(self):
         response = self.client.get(
             reverse("home:index"),

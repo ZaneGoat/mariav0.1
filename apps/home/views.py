@@ -40,6 +40,15 @@ def index(request):
             | Q(material__name__icontains=query)
         )
 
+    discount_products = []
+    if not query and not selected_category_slug:
+        discounts = products.filter(
+            discount_price__isnull=False, discount_price__lt=F("price")
+        )
+        discount_products = sorted(
+            discounts, key=lambda product: product.discount_percentage, reverse=True
+        )[:12]
+
     products = products.order_by("-featured", "-best_seller", "-created_at")[:24]
     categories = Category.objects.all()
     packages = Package.objects.filter(is_active=True).prefetch_related("products")[:6]
@@ -50,6 +59,7 @@ def index(request):
         "query": query,
         "products": products,
         "packages": packages,
+        "discount_products": discount_products,
         "newsletter_form": NewsletterForm(),
     }
     return render(request, "home/index.html", context)

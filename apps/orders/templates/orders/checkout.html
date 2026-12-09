@@ -14,6 +14,8 @@
     <span class="qm-pill qm-pill-gold">⚡ 10s Checkout</span>
 </div>
 
+<div class="qm-checkout-layout">
+<aside class="qm-checkout-summary">
 {# Compact Order Summary Card at top for mobile clarity #}
 <div class="qm-card p-3 mb-3">
     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -70,7 +72,9 @@
         </div>
     </div>
 </div>
+</aside>
 
+<div class="qm-checkout-main">
 {# Fast Command Form #}
 <form method="post" novalidate class="qm-checkout-form">
     {% csrf_token %}
@@ -149,4 +153,6 @@
         No account needed · Cash on delivery · Fast Morocco shipping
     </p>
 </form>
+</div>
+</div>
 {% endblock %}

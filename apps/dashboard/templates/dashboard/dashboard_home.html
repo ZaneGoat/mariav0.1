@@ -14,7 +14,7 @@
 </nav>
 
 {# Welcome header #}
-<div class="d-flex justify-content-between align-items-start mb-5 pb-3" class="border-bottom-gold-subtle">
+<div class="d-flex justify-content-between align-items-start mb-5 pb-3 border-bottom-gold-subtle">
     <div>
         <p class="text-overline mb-1">Welcome back</p>
         <h1 class="section-title mb-1" style="font-size: 2rem;">{{ user.get_full_name|default:user.email }}</h1>
@@ -30,7 +30,6 @@
 
 {# Stats row #}
 <div class="row g-3 mb-5">
-    {% with stats_items=True %}
     <div class="col-6 col-md-3">
         <div class="text-center py-4" style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 1.25rem; border: 1px solid rgba(212,175,55,0.15);">
             <div style="font-family: var(--maira-serif); font-size: 2.2rem; font-weight: 700; color: var(--maira-dark);">{{ orders_count }}</div>
@@ -59,14 +58,13 @@
             </div>
         </a>
     </div>
-    {% endwith %}
 </div>
 
 <div class="row g-4">
     {# Left — Recent orders #}
     <div class="col-lg-8">
         <div style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 1.25rem; border: 1px solid rgba(212,175,55,0.15);">
-            <div class="d-flex justify-content-between align-items-center p-4" class="border-bottom-gold-light">
+            <div class="d-flex justify-content-between align-items-center p-4 border-bottom-gold-light">
                 <h2 class="mb-0 text-uppercase fw-bold" style="font-size: 0.8rem; letter-spacing: 0.12em;">Recent orders</h2>
                 <a href="{% url 'dashboard:orders' %}" class="text-decoration-none small" style="color: var(--maira-accent); font-size: 0.75rem;">
                     View all ({{ orders_count }}) →
@@ -125,14 +123,10 @@
     {# Right — Account links #}
     <div class="col-lg-4">
         <div style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 1.25rem; border: 1px solid rgba(212,175,55,0.15);">
-            <div class="p-4" class="border-bottom-gold-light">
+            <div class="p-4 border-bottom-gold-light">
                 <h2 class="mb-0 text-uppercase fw-bold" style="font-size: 0.8rem; letter-spacing: 0.12em;">Account</h2>
             </div>
             <ul class="list-unstyled mb-0">
-                {% with links=True %}
-                {% for label, url in links_data.items|default:'' %}{% endfor %}
-                {# Manually listing the links for clarity #}
-                {% endwith %}
                 <li>
                     <a class="d-flex align-items-center gap-3 px-4 py-3 text-decoration-none text-dark" href="{% url 'dashboard:orders' %}"
                        style="font-size: 0.85rem; border-bottom: 1px solid rgba(212,175,55,0.08); transition: background 0.15s ease;">

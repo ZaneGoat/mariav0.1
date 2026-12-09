@@ -1,26 +1,44 @@
-# Maira Bijouterie
+# Maira Bijouterie — QuickMarket
 
-An e-commerce store for e.g Maira Bijouterie, a Moroccan jewellery brand selling gold-plated, stainless steel and fashion jewellery online. Built as a full Django .
+An online jewellery store for Maira Bijouterie, a Moroccan brand selling gold-plated, stainless steel and sterling silver pieces. Built with Django and a phone-first storefront, plus a dedicated desktop experience.
 
 ---
 
 ## What it does
 
-- **Product catalogue** — browseable by category, filterable by material, price and availability
-- **Packages** — curated bundles with combined pricing and a 3D carousel on the homepage
-- **Cart & Wishlist** — session-based cart with quantity controls, coupon codes, and a saved wishlist for registered users
-- **Checkout** — Cash on Delivery and Bank Transfer at launch, with WhatsApp confirmation flow
-- **Customer accounts** — email-based registration, order history, profile management
-- **Reviews** — star ratings and text reviews per product .
-- **Admin panel** — custom sidebar layout with quick actions and full model management
-- **Staff dashboard & Quick Product Entry** — mobile-first manager screen (`/dashboard/quick-product/`) for adding bijouteries in seconds, 1-tap stock adjustments, and fast order status updates
+- **Two storefront layouts** — the QuickMarket mobile shell below 992px and a separate desktop presentation at 992px and above (`static/css/desktop.css`), including a desktop header/nav, wide grids, a catalog sidebar, a two-column product page, a two-column checkout and a wide staff dashboard.
+- **Home page** — editorial hero, search, category chips, curated gift packs, a full-width discounts carousel and the QuickMarket product grid.
+- **Discounts carousel** — full-bleed green silk band with a swipeable/arrow-controlled carousel of discounted products, discount percentages, current prices and muted old prices with a red strikethrough.
+- **Product catalogue** — browsing, search, category/material/price/availability filters, sorting, sale badges and related products. Categories include Bracelets, Earrings, Necklaces and Watches.
+- **Packages** — curated jewellery bundles with combined pricing, included-product lists and a curved coverflow carousel on the package listing.
+- **Cart & Wishlist** — session cart with quantity controls and coupon codes, plus a saved wishlist for registered users.
+- **Checkout** — Cash on Delivery and Bank Transfer, a mobile-first form, desktop two-column layout and WhatsApp order confirmation.
+- **Customer accounts** — email-based registration and login, order history, profile management and Google OAuth support.
+- **Reviews** — verified-purchase star ratings and text reviews per product.
+- **Staff dashboard** — KPI overview, best sellers, low-stock alerts, order management and status updates.
+- **Quick Product Entry** — `/dashboard/quick-product/` for adding products in seconds, with 1-tap stock adjustments and active/hidden toggles.
+- **Floating WhatsApp contact button** — a hover-animated “Contact Us” button on every page that opens a WhatsApp chat in a new tab. The number is intentionally empty for now (`https://wa.me/`).
+- **Form feedback** — required-field and form errors render in `#ce1010`; notice/info toasts use a soft yellow; errors use a soft red.
+- **SEO** — XML sitemap covering static pages, products and packages.
+
+---
+
+## Storefront behaviour
+
+| Width | Layout |
+|---|---|
+| Below 992px | Mobile QuickMarket shell: top bar, search, chips, 2-column product grid, bottom navigation and sticky cart bar |
+| 992px and above | Desktop shell: full-bleed header/footer, desktop search, 4-column product grid, sticky filters, two-column product detail and checkout |
+
+All desktop-only rules live behind `@media (min-width: 992px)` in `static/css/desktop.css`. Home-page desktop content uses a responsive editorial inset that scales up to 144px per side, while the discounts band deliberately breaks out to the full viewport width.
 
 ---
 
 ## Roadmap (To Do Soon)
 
-- [ ] **WhatsApp Quick Chat**: Add a floating WhatsApp Quick Chat widget across the mobile shell plus a 1-tap **"Ask on WhatsApp"** inquiry button on product pages (using `WHATSAPP_NUMBER` from `.env` / `config/settings/base.py`).
-- **Staff dashboard** — order overview, best sellers, low-stock alerts, revenue stats
+- [ ] **WhatsApp business number** — replace the empty `https://wa.me/` link in `templates/base.html` with the real number, and add a product-page “Ask on WhatsApp” inquiry button.
+- [ ] **Online payments** — the payment app is currently a COD/bank-transfer stub.
+- [ ] **Production database** — move from SQLite to PostgreSQL for live traffic.
 
 ---
 
@@ -30,11 +48,12 @@ An e-commerce store for e.g Maira Bijouterie, a Moroccan jewellery brand selling
 |---|---|
 | Backend | Django 5.1 |
 | Database | SQLite (dev) → PostgreSQL (production) |
-| Frontend | Bootstrap 5 + vanilla JavaScript |
+| Frontend | Bootstrap 5.3 + vanilla JavaScript |
 | Forms | django-crispy-forms + crispy-bootstrap5 |
 | Static files | WhiteNoise |
 | Images | Pillow |
-| Auth | Custom email-based User model |
+| Auth | Custom email-based User model + Google OAuth |
+| Testing | Django test runner |
 | Deployment | Gunicorn + any Unix host |
 
 ---
@@ -44,25 +63,25 @@ An e-commerce store for e.g Maira Bijouterie, a Moroccan jewellery brand selling
 **Requirements:** Python 3.12+
 
 ```bash
-
 # 1. Install dependencies
 pip install -r requirements.txt
-
 
 # 2. Run migrations
 python manage.py migrate
 
-# 3. Create an admin user
+# 3. Load example catalogue data (optional but recommended for the demo)
+python seed_demo_products.py
+
+# 4. Create an admin user
 python manage.py createsuperuser
 
-# 4. Start the development server
+# 5. Start the development server
 python manage.py runserver
 ```
 
 Visit `http://127.0.0.1:8000` for the storefront and `http://127.0.0.1:8000/admin` for the admin panel.
 
----
-
+The seed script is idempotent. It creates or updates 10 example products across Bracelets, Earrings, Necklaces and Watches (several with active discounts) and 3 gift packages, reusing images from `static/img/` and copying them into `media/`.
 
 ---
 
@@ -71,41 +90,60 @@ Visit `http://127.0.0.1:8000` for the storefront and `http://127.0.0.1:8000/admi
 ```
 mariav0.1/
 ├── apps/
-│   ├── accounts/       # Custom user model, login, register, profile
-│   ├── cart/           # Session cart + coupon 
-│   ├── dashboard/      # Customer order history + staff/admin analytic
-│   ├── home/           # Homepage, about, contact, sitemap ...
-│   ├── orders/         # Checkout, order creation, confirmation
-│   ├── packages/       # Curated jewellery bundles (used plain picture for ex)
+│   ├── accounts/       # Custom user model, login, register, profile, Google OAuth
+│   ├── cart/           # Session cart + coupons
+│   ├── core/           # Shared abstract models and template tags
+│   ├── dashboard/      # Customer dashboard + staff/admin tools
+│   ├── home/           # Homepage, discounts data, about, contact, sitemap
+│   ├── orders/         # Checkout, order creation, confirmation and WhatsApp links
+│   ├── packages/       # Curated jewellery bundles
 │   ├── payments/       # Payment stub (COD + bank transfer)
-│   ├── products/       # Catalogue, categories, filters
+│   ├── products/       # Catalogue, categories, filters, product detail
 │   ├── reviews/        # Star ratings and text reviews
 │   └── wishlist/       # Saved products per user
 ├── config/
 │   └── settings/
-│       ├── base.py     
-│       ├── dev.py       
-│       └── prod.py     
+│       ├── base.py
+│       ├── dev.py
+│       └── prod.py
 ├── static/
-│   ├── css/base.css    # Main stylesheet
-│   └── js/             # Cart, filters, homepage carousel, etc.
+│   ├── css/base.css    # Shared styles, mobile shell, components
+│   ├── css/desktop.css # Desktop-only layout (>= 992px)
+│   ├── img/            # Brand, category, package and discount imagery
+│   └── js/             # Cart, filters, carousels, WhatsApp button
 ├── templates/          # Global templates including admin overrides
+├── seed_demo_products.py
 └── .env.example        # Environment variable reference
 ```
 
 ---
 
+## Checks and tests
+
+```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test
+```
+
+The suite currently contains 166 tests covering accounts, cart, coupons, checkout, orders, packages, products, reviews, wishlist, dashboard and homepage sections (including the discounts carousel).
+
+---
 
 ### On Windows:
+
 1. Install Cloudflare CLI (one-time setup in PowerShell):
    ```powershell
    winget install Cloudflare.cloudflared
    ```
-   .....or its automaticly install after this command with requirements.txt
+
+   ...or it is installed automatically with `requirements.txt`.
+
 2. Run the launcher:
    ```cmd
    run_live.bat
    ```
+
 ---
 
 ## Running in production (Custom Domain / VPS)
@@ -117,4 +155,3 @@ mariav0.1/
 5. Serve with Gunicorn behind Nginx, Caddy, or Cloudflare Tunnel
 
 The `prod.py` settings file already has HTTPS enforcement, HSTS, secure cookies, MIME-sniff protection and referrer policy configured. You just need to point it at a real domain with a valid SSL certificate.
-

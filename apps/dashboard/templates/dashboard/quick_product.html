@@ -14,6 +14,7 @@
     <a href="{% url 'dashboard:admin' %}" class="btn btn-sm btn-outline-dark rounded-pill px-3">Stats</a>
 </div>
 
+<div class="qm-quick-product-layout">
 {# Fast Mobile Product Form #}
 <form method="post" enctype="multipart/form-data" novalidate class="qm-card p-3 mb-4">
     {% csrf_token %}
@@ -102,6 +103,7 @@
     </div>
 </form>
 
+<div class="qm-quick-stock">
 {# Quick Stock & Active Manager List #}
 <div class="d-flex align-items-center justify-content-between mb-2">
     <span class="qm-section-label">Quick Stock Control</span>
@@ -155,6 +157,8 @@
     {% empty %}
         <div class="p-3 text-center small text-muted">No products yet.</div>
     {% endfor %}
+</div>
+</div>
 </div>
 {% endblock %}
 

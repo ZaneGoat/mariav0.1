@@ -5,7 +5,57 @@ document.addEventListener("DOMContentLoaded", function () {
     initToasts();
     initSkeletons();
     initQuickAdd();
+    initWhatsAppFab();
+    initDealsCarousel();
 });
+
+function initDealsCarousel() {
+    var track = document.getElementById("qm-deals-track");
+    if (!track) return;
+
+    var prev = document.querySelector("[data-qm-deals-prev]");
+    var next = document.querySelector("[data-qm-deals-next]");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function step() {
+        var card = track.querySelector(".qm-deal-card");
+        if (!card) return 300;
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        return card.getBoundingClientRect().width + gap;
+    }
+
+    function update() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft >= maxScroll - 2;
+    }
+
+    function scrollByStep(direction) {
+        track.scrollBy({
+            left: step() * direction,
+            behavior: reduceMotion ? "auto" : "smooth",
+        });
+    }
+
+    if (prev) prev.addEventListener("click", function () { scrollByStep(-1); });
+    if (next) next.addEventListener("click", function () { scrollByStep(1); });
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+}
+
+function initWhatsAppFab() {
+    var fab = document.getElementById("qm-wa-fab");
+    if (!fab) return;
+    fab.addEventListener("click", function () {
+        fab.classList.add("is-clicked");
+        window.setTimeout(function () {
+            fab.classList.remove("is-clicked");
+        }, 2400);
+    });
+}
 
 function initToasts() {
     document.querySelectorAll(".message-toast").forEach(function (toastEl) {
@@ -36,7 +86,7 @@ function initSkeletons() {
 }
 
 function updateCartIndicators(count) {
-    ["qm-nav-cart-badge", "qm-bottom-cart-badge"].forEach(function (id) {
+    ["qm-nav-cart-badge", "qm-bottom-cart-badge", "qm-dh-cart-badge"].forEach(function (id) {
         var badge = document.getElementById(id);
         if (!badge) return;
         badge.textContent = count;
