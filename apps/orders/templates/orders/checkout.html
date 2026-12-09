@@ -96,6 +96,7 @@
                 <label for="{{ form.phone.id_for_label }}" class="qm-label">{{ 'Phone'|tr }} (WhatsApp) *</label>
                 {{ form.phone }}
                 {{ form.phone.errors }}
+                <small class="d-block text-muted mt-1">{{ 'On mobile, you do not need to enter a number — it will auto-redirect to WhatsApp using your personal number.'|tr }}</small>
             </div>
             <div class="col-12">
                 <label for="{{ form.city.id_for_label }}" class="qm-label">{{ 'City'|tr }} *</label>

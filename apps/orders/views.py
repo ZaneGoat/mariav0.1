@@ -56,8 +56,8 @@ def checkout(request):
     cart = get_or_create_cart(request)
     items = get_cart_items(cart)
     if not items:
-        messages.warning(request, translate("Your cart is empty — add something first."))
-        return redirect("cart:index")
+        messages.error(request, translate("Your cart is empty — add a product first."))
+        return redirect("products:list")
 
     totals = cart_totals(cart, items)
 
@@ -72,7 +72,7 @@ def checkout(request):
                 )
             except ValueError as exc:
                 messages.error(request, str(exc))
-                return redirect("cart:index")
+                return redirect("products:list")
             _remember_guest_order(request, order)
             messages.success(request, translate("Command confirmed! Thank you."))
             whatsapp_url = order.whatsapp_link()

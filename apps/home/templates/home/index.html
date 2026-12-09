@@ -24,8 +24,43 @@
             <span>💳 {{ 'Cash on Delivery'|tr }}</span>
         </div>
     </div>
-    <div class="qm-hero-media" aria-hidden="true">
-        <img src="{% static 'img/bracelets_categories.jpeg' %}" alt="">
+    <div class="qm-hero-media">
+        <video class="qm-hero-video" autoplay muted playsinline poster="{% static 'img/bracelets_categories.jpeg' %}" aria-hidden="true">
+            <source src="{% static 'img/necklace_cateogires_video.mp4' %}" type="video/mp4">
+        </video>
+        <script>
+            (function () {
+                var v = document.querySelector(".qm-hero-video");
+                if (!v) return;
+                var dir = 1, last = 0;
+                function step(ts) {
+                    if (dir === -1) {
+                        if (last) v.currentTime = Math.max(0, v.currentTime - (ts - last) / 1000);
+                        last = ts;
+                        if (v.currentTime <= 0.04) {
+                            dir = 1;
+                            last = 0;
+                            v.play();
+                            return;
+                        }
+                        requestAnimationFrame(step);
+                    }
+                }
+                v.addEventListener("ended", function () {
+                    dir = -1;
+                    last = 0;
+                    requestAnimationFrame(step);
+                });
+            })();
+        </script>
+        <div class="qm-hero-float-card">
+            <span class="qm-hero-float-dot" aria-hidden="true"></span>
+            <div>
+                <div class="qm-hero-float-title">{{ 'New Season Edit'|tr }}</div>
+                <div class="qm-hero-float-sub">{{ '18K Gold-Plated · Waterproof'|tr }}</div>
+            </div>
+            <a href="{% url 'products:list' %}" class="qm-hero-float-link" aria-label="{{ 'Shop now'|tr }}">→</a>
+        </div>
     </div>
 </section>
 {% endif %}

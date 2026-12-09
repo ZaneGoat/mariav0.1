@@ -3504,3 +3504,17 @@ main {
 .qm-page-title {
     color: #1C1917 !important;
 }
+
+/* ── RTL Mobile Bottom Nav Fix ──────────────────────────────── */
+html[dir="rtl"] .mobile-bottom-nav,
+html[dir="rtl"] .mobile-bottom-bar,
+html[dir="rtl"] .qm-bottom-bar {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 480px;
+    margin-inline: auto;
+    direction: rtl;
+}
