@@ -2699,19 +2699,24 @@ main {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    background: #25D366;
+    background: linear-gradient(135deg, #25D366 0%, #1EBE57 100%);
     color: #fff;
     text-decoration: none;
-    box-shadow: 0 8px 22px rgba(28, 25, 23, 0.22);
-    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 26px rgba(13, 56, 41, 0.28), 0 0 0 4px rgba(37, 211, 102, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
 }
 .qm-whatsapp-widget:hover,
 .qm-whatsapp-widget:focus {
-    background: #20BA56;
+    background: linear-gradient(135deg, #20BA56 0%, #199E49 100%);
     color: #fff;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 30px rgba(13, 56, 41, 0.34), 0 0 0 6px rgba(37, 211, 102, 0.22);
 }
 .qm-whatsapp-widget:focus-visible {
     outline: 3px solid #1c1917;

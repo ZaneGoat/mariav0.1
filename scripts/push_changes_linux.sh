@@ -2,7 +2,7 @@
 set -uo pipefail
 
 SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
-cd "$(dirname "$SCRIPT_PATH")"
+cd "$(dirname "$SCRIPT_PATH")/.."
 
 # If launched from a file manager without a terminal, open a popup terminal to show logs
 if [[ ! -t 1 && -z "${IN_POPUP_TERM:-}" ]]; then

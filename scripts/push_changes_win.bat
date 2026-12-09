@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 for /f "delims=" %%B in ('git branch --show-current') do set "BRANCH=%%B"
 if not defined BRANCH (

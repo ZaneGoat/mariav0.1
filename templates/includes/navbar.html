@@ -31,17 +31,15 @@
         </nav>
     </div>
 
-    <nav class="qm-dh-links" aria-label="Browse jewellery">
-        <a href="{% url 'products:list' %}">All Jewellery</a>
-        <a href="{% url 'products:list' %}?category=necklaces">Necklaces</a>
-        <a href="{% url 'products:list' %}?category=bracelets">Bracelets</a>
-        <a href="{% url 'products:list' %}?category=earrings">Earrings</a>
-        <a href="{% url 'products:list' %}?category=watches">Watches</a>
+    <nav class="qm-dh-links" aria-label="Main navigation">
+        <a href="{% url 'products:list' %}">Shop</a>
         <a href="{% url 'packages:list' %}">Gift Packs</a>
         <span class="qm-dh-sep" aria-hidden="true"></span>
         <a href="{% url 'home:about' %}">About</a>
         <a href="{% url 'home:contact' %}">Contact</a>
         {% if user.is_staff %}
+            <span class="qm-dh-sep" aria-hidden="true"></span>
+            <a href="{% url 'dashboard:home' %}" class="qm-dh-staff">Staff</a>
             <a href="{% url 'dashboard:quick_product' %}" class="qm-dh-staff">+ Add Product</a>
         {% endif %}
     </nav>
