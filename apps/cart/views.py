@@ -16,17 +16,8 @@ def _redirect_back(request, fallback="cart:index"):
 
 @require_http_methods(["GET", "POST"])
 def index(request):
-    """Full cart page with line items and live totals."""
-    cart = services.get_or_create_cart(request)
-    items = services.get_cart_items(cart)
-    totals = services.cart_totals(cart, items)
-    context = {
-        "cart": cart,
-        "items": items,
-        "cart_count": services.cart_count(cart),
-        **totals,
-    }
-    return render(request, "cart/cart_index.html", context)
+    """Redirect cart page directly to checkout."""
+    return redirect("orders:checkout")
 
 
 @require_http_methods(["POST"])

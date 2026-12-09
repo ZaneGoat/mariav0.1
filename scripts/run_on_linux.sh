@@ -4,7 +4,7 @@
 # The project directory is resolved from this script's location so the
 # launcher also works when opened from a file manager.
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTHON="$SCRIPT_DIR/.venv/bin/python"
 
 # A file manager may execute this script without attaching a terminal.

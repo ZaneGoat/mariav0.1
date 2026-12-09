@@ -3309,3 +3309,198 @@ main {
         transition: none;
     }
 }
+
+/* ── Modern Product Card Polish ─────────────────────────────── */
+.qm-product-card {
+    border-radius: var(--qm-radius-lg, 18px);
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.qm-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--qm-shadow-md);
+}
+.qm-product-card img {
+    transition: transform 0.35s ease;
+    object-fit: cover;
+}
+.qm-product-card:hover img {
+    transform: scale(1.04);
+}
+.qm-product-card .btn,
+.qm-product-card button[type="submit"] {
+    border-radius: var(--qm-radius-md, 12px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* ── Package Show Footer (Mobile & Desktop Fit) ─────────────── */
+.package-show-foot {
+    width: 100%;
+    gap: 0.75rem !important;
+}
+@media (max-width: 575.98px) {
+    .package-show-foot {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    .package-show-foot .btn,
+    .package-show-foot a,
+    .package-show-foot button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+@media (min-width: 576px) {
+    .package-show-foot {
+        flex-wrap: nowrap !important;
+    }
+}
+
+/* ── Package Show Card & Footer Alignment (Silk Upgrade) ────── */
+.package-show-card .badge,
+.package-show-card [class*="save"] {
+    position: static;
+    display: inline-block;
+    margin-bottom: 0.65rem;
+}
+@media (max-width: 991.98px) {
+    .package-show-foot {
+        justify-content: center !important;
+        text-align: center;
+    }
+    .package-show-foot > * {
+        justify-content: center;
+    }
+}
+@media (min-width: 992px) {
+    .package-show-foot {
+        justify-content: flex-end !important;
+        margin-left: auto;
+        gap: 1rem !important;
+    }
+}
+
+/* ── Modern Framed Split Presentation for .package-show-media ─ */
+.package-show {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    min-height: auto !important;
+}
+.package-show-media {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: 220px;
+    border-radius: var(--qm-radius-md, 14px);
+    overflow: hidden;
+    border: 1px solid var(--qm-border);
+    box-shadow: var(--qm-shadow-sm);
+}
+.package-show-media::after {
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0) 55%, rgba(10, 10, 12, 0.25) 100%) !important;
+}
+@media (min-width: 992px) {
+    .package-show {
+        grid-template-columns: 42% minmax(0, 1fr);
+        align-items: stretch;
+        gap: 1.5rem;
+        padding: 1.25rem;
+    }
+    .package-show-media {
+        height: 100%;
+        min-height: 260px;
+    }
+}
+
+/* ── Remove Black Background on .package-show (Match Global Silk Theme) ─ */
+.package-show {
+    background: var(--qm-surface) !important;
+    backdrop-filter: var(--qm-glass-blur, blur(18px) saturate(160%));
+    -webkit-backdrop-filter: var(--qm-glass-blur, blur(18px) saturate(160%));
+    border: 1px solid var(--qm-border) !important;
+    border-radius: var(--qm-radius-lg, 18px) !important;
+    box-shadow: var(--qm-glass-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.55)), var(--qm-shadow-md) !important;
+    color: var(--qm-ink) !important;
+}
+.package-show-glow {
+    display: none !important;
+}
+.package-show .package-show-body,
+.package-show .package-show-content,
+.package-show p,
+.package-show span,
+.package-show small {
+    color: var(--qm-ink) !important;
+}
+
+/* ── Option 2: Editorial Lookbook (Alternating Split Rows) ──── */
+@media (min-width: 992px) {
+    .package-show:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr) 44%;
+    }
+    .package-show:nth-child(even) .package-show-media {
+        order: 2;
+    }
+    .package-show:nth-child(even) > :not(.package-show-media) {
+        order: 1;
+    }
+}
+
+/* ── Keep .package-show content in grid flow (not absolute over photo) ─ */
+.package-show > :not(.package-show-media) {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* ── Package Show Title, Price & Previous Price Contrast ────── */
+.package-show h2,
+.package-show h3,
+.package-show h4,
+.package-show .package-show-title {
+    color: var(--qm-ink, #1C1917) !important;
+}
+.package-show .package-show-price,
+.package-show-foot strong,
+.package-show-foot .fw-bold,
+.package-show-foot [class*="price"] {
+    color: var(--qm-accent, #8C6A1D) !important;
+}
+.package-show del,
+.package-show s,
+.package-show .text-decoration-line-through,
+.package-show-foot del,
+.package-show-foot s {
+    color: var(--qm-ink-muted, #6B655E) !important;
+    text-decoration-color: #DC2626 !important;
+}
+
+/* ── Link Colors: Black Default, Gold on Hover ──────────────── */
+.package-show a:not(.btn),
+.qm-card a:not(.btn),
+.card a:not(.btn) {
+    color: #1C1917 !important;
+    transition: color 0.18s ease;
+}
+.package-show a:not(.btn):hover,
+.package-show a:not(.btn):focus,
+.qm-card a:not(.btn):hover,
+.qm-card a:not(.btn):focus,
+.card a:not(.btn):hover,
+.card a:not(.btn):focus {
+    color: #D4AF37 !important;
+}
+
+/* ── Fast Command Heading: Black ────────────────────────────── */
+.qm-page-title {
+    color: #1C1917 !important;
+}

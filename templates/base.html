@@ -23,14 +23,7 @@
     <link rel="stylesheet" href="{% static 'css/desktop.css' %}">
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
     <script>
-        (function () {
-            try {
-                var savedTheme = localStorage.getItem("maira_demo_theme") || "emerald-gold";
-                document.documentElement.setAttribute("data-theme", savedTheme);
-            } catch (e) {
-                document.documentElement.setAttribute("data-theme", "emerald-gold");
-            }
-        })();
+        document.documentElement.setAttribute("data-theme", "champagne-silk");
     </script>
     {% block extra_css %}{% endblock %}
 </head>
@@ -56,22 +49,6 @@
         </div>
 
         {% include "includes/whatsapp_widget.html" %}
-
-        {# Demo Theme Switcher (persists in localStorage; easy to add more themes) #}
-        <div class="qm-theme-switcher" id="qm-theme-switcher" role="group" aria-label="Demo theme switcher">
-            <button type="button" class="qm-theme-btn" data-set-theme="emerald-gold" title="Dark Green & Gold">
-                <span class="qm-theme-dot" style="background: linear-gradient(135deg, #0D3829, #D4AF37);"></span>
-                <span>Emerald</span>
-            </button>
-            <button type="button" class="qm-theme-btn" data-set-theme="shopify-clean" title="Modern Global Clean">
-                <span class="qm-theme-dot" style="background: #F8F7F4;"></span>
-                <span>Clean</span>
-            </button>
-            <button type="button" class="qm-theme-btn" data-set-theme="champagne-silk" title="Champagne Silk">
-                <span class="qm-theme-dot" style="background: #E9CF7B;"></span>
-                <span>Silk</span>
-            </button>
-        </div>
     </div>
 
     {% if messages %}

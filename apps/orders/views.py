@@ -75,6 +75,9 @@ def checkout(request):
                 return redirect("cart:index")
             _remember_guest_order(request, order)
             messages.success(request, translate("Command confirmed! Thank you."))
+            whatsapp_url = order.whatsapp_link()
+            if whatsapp_url:
+                return redirect(whatsapp_url)
             return redirect(order.get_absolute_url())
     else:
         form = CheckoutForm(initial=_initial_from_profile(request.user))
@@ -125,6 +128,9 @@ def quick_buy(request, product_id):
                 return redirect(product.get_absolute_url())
             _remember_guest_order(request, order)
             messages.success(request, translate("Fast command placed! Thank you."))
+            whatsapp_url = order.whatsapp_link()
+            if whatsapp_url:
+                return redirect(whatsapp_url)
             return redirect(order.get_absolute_url())
     else:
         form = CheckoutForm(initial=_initial_from_profile(request.user))

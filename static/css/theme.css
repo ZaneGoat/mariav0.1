@@ -494,3 +494,20 @@ html[dir="ltr"] .qm-page-title {
     border: 1px solid var(--qm-border);
     box-shadow: var(--qm-glass-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.45)), var(--qm-shadow-sm);
 }
+
+/* ── Headings: Pure Gold Visibility ─────────────────────────── */
+h1, h2, h3, h4,
+.h1, .h2, .h3, .h4 {
+    color: #D4AF37 !important;
+}
+
+/* ── Paragraph Visibility ───────────────────────────────────── */
+p {
+    color: var(--qm-on-bg, #F8F3E6);
+}
+.qm-card p,
+.qm-product-card p,
+.card p,
+.qm-glass p {
+    color: var(--qm-ink, #141413);
+}
