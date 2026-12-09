@@ -17,6 +17,7 @@ from apps.cart.services import (
     resolve_variant,
 )
 from apps.products.models import Product
+from apps.core.translation import translate
 
 from .forms import CheckoutForm
 from .models import Order
@@ -55,7 +56,7 @@ def checkout(request):
     cart = get_or_create_cart(request)
     items = get_cart_items(cart)
     if not items:
-        messages.warning(request, "Your cart is empty — add something first.")
+        messages.warning(request, translate("Your cart is empty — add something first."))
         return redirect("cart:index")
 
     totals = cart_totals(cart, items)
@@ -73,7 +74,7 @@ def checkout(request):
                 messages.error(request, str(exc))
                 return redirect("cart:index")
             _remember_guest_order(request, order)
-            messages.success(request, "Command confirmed! Thank you.")
+            messages.success(request, translate("Command confirmed! Thank you."))
             return redirect(order.get_absolute_url())
     else:
         form = CheckoutForm(initial=_initial_from_profile(request.user))
@@ -123,7 +124,7 @@ def quick_buy(request, product_id):
                 messages.error(request, str(exc))
                 return redirect(product.get_absolute_url())
             _remember_guest_order(request, order)
-            messages.success(request, "Fast command placed! Thank you.")
+            messages.success(request, translate("Fast command placed! Thank you."))
             return redirect(order.get_absolute_url())
     else:
         form = CheckoutForm(initial=_initial_from_profile(request.user))

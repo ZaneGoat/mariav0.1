@@ -15,6 +15,43 @@
     --maira-sans: "Jost", "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
+/* ---------- Arabic / RTL support ---------- */
+html[dir="rtl"] body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    letter-spacing: 0;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .brand-logo {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+html[dir="rtl"] .text-end { text-align: left !important; }
+html[dir="rtl"] .text-start { text-align: right !important; }
+html[dir="rtl"] .qm-language-form { margin-left: 0.25rem; margin-right: 0; }
+html[dir="rtl"] .qm-sticky-cart-cta { transform: scaleX(-1); }
+
+.qm-language-form { margin-right: 0.25rem; }
+.qm-language-btn {
+    border: 1px solid rgba(140, 106, 29, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    color: var(--maira-accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    min-width: 2.8rem;
+    padding: 0.35rem 0.55rem;
+    cursor: pointer;
+}
+.qm-language-btn:hover,
+.qm-language-btn:focus-visible {
+    background: var(--maira-accent);
+    color: #fff;
+}
+
 html, body {
     overflow-x: clip;
 }
@@ -2653,101 +2690,55 @@ main {
     color: #f6e7b2;
 }
 
-.qm-wa-fab {
+/* ── Floating WhatsApp Widget ───────────────────────────────── */
+.qm-whatsapp-widget {
     position: fixed;
-    right: 16px;
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-    z-index: 1036;
+    right: max(16px, calc(50% - 224px)); /* 16px inset from the 480px shell edge */
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)); /* clear 62px nav + 16px gap */
+    z-index: 1040; /* above cart bar (1034) and bottom bar (1035), below toasts (1090) */
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 20px 0 34px;
-    border-radius: 999px;
-    border: 1px solid rgba(37, 211, 102, 0.5);
-    background: #fff;
-    color: #1c1917;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    overflow: hidden;
-    isolation: isolate;
-    box-shadow: 0 10px 24px rgba(28, 25, 23, 0.16);
-    -webkit-tap-highlight-color: transparent;
-    transition: color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, padding-left 0.28s ease;
-}
-
-.qm-wa-fab-fill {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #25d366;
-    clip-path: circle(5px at 23px 50%);
-    transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.qm-wa-fab-content {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.qm-wa-fab-label {
-    display: inline-block;
-    transition: transform 0.28s ease;
-}
-
-.qm-wa-fab-arrow {
-    width: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateX(-6px);
-    transition: width 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
-}
-
-.qm-wa-fab:hover,
-.qm-wa-fab:focus-visible,
-.qm-wa-fab.is-clicked {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
     color: #fff;
-    border-color: #1aa34a;
-    padding-left: 24px;
-    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(28, 25, 23, 0.22);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.qm-whatsapp-widget:hover,
+.qm-whatsapp-widget:focus {
+    background: #20BA56;
+    color: #fff;
+}
+.qm-whatsapp-widget:focus-visible {
+    outline: 3px solid #1c1917;
+    outline-offset: 3px;
+}
+.qm-whatsapp-widget .qm-whatsapp-icon {
+    width: 30px;
+    height: 30px;
 }
 
-.qm-wa-fab:hover .qm-wa-fab-fill,
-.qm-wa-fab:focus-visible .qm-wa-fab-fill,
-.qm-wa-fab.is-clicked .qm-wa-fab-fill {
-    clip-path: circle(150% at 23px 50%);
+/* Lift above the sticky cart bar whenever it is visible (server- or JS-driven). */
+.qm-app-shell:has(#qm-sticky-cart:not(.d-none)) .qm-whatsapp-widget {
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px)); /* cart bar top ~106px + 16px gap */
 }
 
-.qm-wa-fab:hover .qm-wa-fab-label,
-.qm-wa-fab:focus-visible .qm-wa-fab-label,
-.qm-wa-fab.is-clicked .qm-wa-fab-label {
-    transform: translateX(2px);
+/* Let the footer / last card scroll clear of the widget. */
+.qm-app-shell:has(.qm-whatsapp-widget) {
+    padding-bottom: 200px;
 }
 
-.qm-wa-fab:hover .qm-wa-fab-arrow,
-.qm-wa-fab:focus-visible .qm-wa-fab-arrow,
-.qm-wa-fab.is-clicked .qm-wa-fab-arrow {
-    width: 18px;
-    opacity: 1;
-    transform: translateX(0);
+.qm-whatsapp-cta .qm-whatsapp-icon {
+    width: 16px;
+    height: 16px;
 }
-
-.qm-wa-fab:active {
-    transform: scale(0.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .qm-wa-fab,
-    .qm-wa-fab-fill,
-    .qm-wa-fab-label,
-    .qm-wa-fab-arrow {
-        transition-duration: 0.01ms;
-    }
+.qm-whatsapp-cta:focus-visible {
+    outline: 3px solid #1c1917;
+    outline-offset: 2px;
 }
 
 /* Search & Category Chips */
@@ -3049,17 +3040,6 @@ main {
 .qm-footer {
     border-top: 1px solid rgba(212, 175, 55, 0.18);
     background: #faf7f0;
-}
-
-.qm-whatsapp-soon-note {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(37, 211, 102, 0.1);
-    color: #15803d;
-    border: 1px dashed rgba(37, 211, 102, 0.45);
 }
 
 /* Horizontal Pack Strip */
